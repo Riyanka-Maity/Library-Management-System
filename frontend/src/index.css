@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f9fafb;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Utility classes */
+.container-responsive {
+  max-width: 100%;
+  padding: 0 1rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .container-responsive {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-responsive {
+    max-width: 768px;
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-responsive {
+    max-width: 1280px;
+  }
+}
+
+/* Card styling */
+.card {
+  @apply bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden;
+}
+
+/* Button styling */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-300 inline-flex items-center justify-center gap-2;
+}
+
+.btn-primary {
+  @apply bg-indigo-600 text-white hover:bg-indigo-700;
+}
+
+.btn-secondary {
+  @apply bg-gray-300 text-gray-900 hover:bg-gray-400;
+}
+
+.btn-danger {
+  @apply bg-red-600 text-white hover:bg-red-700;
+}
+
+.btn-success {
+  @apply bg-green-600 text-white hover:bg-green-700;
+}
+
+/* Form inputs */
+.input-field {
+  @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-colors;
+}
+
+.input-field:disabled {
+  @apply bg-gray-100 cursor-not-allowed;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive grid */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .grid-responsive {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* Typography */
+.heading-1 {
+  @apply text-3xl md:text-4xl font-bold text-gray-900;
+}
+
+.heading-2 {
+  @apply text-2xl md:text-3xl font-bold text-gray-900;
+}
+
+.heading-3 {
+  @apply text-xl md:text-2xl font-semibold text-gray-900;
+}
+
+.text-muted {
+  @apply text-gray-600;
+}
+
+.text-small {
+  @apply text-sm text-gray-600;
+}
+
+/* Dark theme variables & overrides */
+:root {
+  --bg-primary: #f9fafb;
+  --bg-card: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --border-color: #e5e7eb;
+  --input-bg: #ffffff;
+  --nav-bg: #ffffff;
+  --heading-color: #111827;
+  --footer-bg: #ffffff;
+  --footer-text: #4b5563;
+  --secondary-btn-bg: #e5e7eb;
+  --secondary-btn-text: #1f2937;
+}
+
+html.dark {
+  --bg-primary: #0f172a;
+  --bg-card: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --input-bg: #1e293b;
+  --nav-bg: #1e293b;
+  --heading-color: #f8fafc;
+  --footer-bg: #1e293b;
+  --footer-text: #94a3b8;
+  --secondary-btn-bg: #334155;
+  --secondary-btn-text: #f1f5f9;
+}
+
+/* Apply transition classes globally */
+body, nav, footer, .card, input, select, textarea, button {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, fill 0.2s ease, stroke 0.2s ease;
+}
+
+html.dark body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-main) !important;
+}
+
+/* Specific component overrides under dark mode */
+html.dark .card, 
+html.dark [class*="card"] {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.dark nav {
+  background-color: var(--nav-bg) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+html.dark footer {
+  background-color: var(--footer-bg) !important;
+  color: var(--footer-text) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+/* Text overrides in dark mode */
+html.dark .text-gray-900, 
+html.dark .text-gray-800, 
+html.dark .text-gray-700,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: var(--text-main) !important;
+}
+
+html.dark .text-gray-600, 
+html.dark .text-gray-500,
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: var(--text-muted) !important;
+}
+
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6,
+html.dark .heading-1, html.dark .heading-2, html.dark .heading-3 {
+  color: var(--heading-color) !important;
+}
+
+/* Background overrides in dark mode */
+html.dark .bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+html.dark .bg-gray-50, 
+html.dark .bg-gray-100, 
+html.dark .bg-slate-50, 
+html.dark .bg-slate-100 {
+  background-color: var(--bg-primary) !important;
+}
+
+/* Input and Form field overrides in dark mode */
+html.dark .input-field,
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark select,
+html.dark textarea {
+  background-color: var(--input-bg) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.dark .input-field::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 0.6;
+}
+
+/* Buttons in dark mode */
+html.dark .btn-secondary {
+  background-color: var(--secondary-btn-bg) !important;
+  color: var(--secondary-btn-text) !important;
+}
+
+html.dark .btn-secondary:hover {
+  background-color: var(--border-color) !important;
+}
+
+/* List styles & tags overrides in dark mode */
+html.dark .bg-indigo-50, 
+html.dark .bg-purple-50, 
+html.dark .bg-blue-50, 
+html.dark .bg-pink-50 {
+  background-color: var(--secondary-btn-bg) !important;
+  color: var(--text-main) !important;
+}
